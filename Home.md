@@ -12,7 +12,11 @@
 4. 設置範例資料(就只是個範例資料 你可以自己改):
 ```
 from app.models import *
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group, Permission
+group = Group.objects.create(name='player')
+permission = Permission.objects.get('get_card')
+group.permission.add(permission)
+group.permission.save()
 u = User.objects.create_user("seadog007", "", "777777")
 u.first_name = "seadog"
 u.last_name = "007"
@@ -31,6 +35,7 @@ b.team.save()
 * 範例帳號: `seadog007`
   * 密碼 `777777`
 * 範例點數卡: `seadog_and_denny`
+* 所有玩家都必須擁有權限 (get_card) 才能夠得到卡片，可建立一個 Group 並設定權限，再將玩家設為屬於該 Group ，便可以讓屬於該 Group 的玩家擁有權限。 
 
 
 * 靜態頁面都在 /app/templates/ 下面
