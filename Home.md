@@ -4,6 +4,7 @@
   * 如 Ubuntu/Debian: `sudo apt-get install python3 && sudo pip install django`
 2. git clone repo:
   * `git clone git@github.com:sitcon-tw/arcane`
+  * `git checkout v1.0`
 3. 設置db:
   * `python3 manage.py migrate`
 4. 設置管理帳號:
